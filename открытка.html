@@ -1,0 +1,135 @@
+<html>
+    <head>
+        <title>Открытка для любимого | 8 марта</title>
+        <!-- Подключаем внешний файл со стилями -->
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body class="loved-one-page">
+        <header class="loved-one-header">
+            <h1 class="loved-one-title">
+                💝 Создай открытку для любимого человека 💝
+            </h1>
+            <p class="loved-one-subtitle">напиши то, что чувствуешь</p>
+        </header>
+        
+        <!-- Навигационное меню -->
+        <div class="nav-menu">
+            <a href="8 марта сайт макаренко.html" class="nav-link">🏠 Для бабушки</a>
+            <a href="открытка.html" class="nav-link active">💝 Для любимого человека</a>
+        </div>
+        
+        <!-- Форма для создания открытки -->
+        <div class="card-creator">
+            <h2 class="creator-title">✏️ Заполни открытку</h2>
+            
+            <form id="loveCardForm" class="love-form">
+                <!-- Поле для имени -->
+                <div class="form-group">
+                    <label for="recipientName">Кому:</label>
+                    <input type="text" id="recipientName" placeholder="Например: Мамочка, Сестрёнка, Любимая" required>
+                </div>
+                
+                <!-- Поле для поздравления -->
+                <div class="form-group">
+                    <label for="greetingText">Твоё поздравление:</label>
+                    <textarea id="greetingText" rows="5" placeholder="Напиши самые тёплые слова..." required></textarea>
+                </div>
+                
+                <!-- Выбор цвета открытки -->
+                <div class="form-group">
+                    <label>Цвет открытки:</label>
+                    <div class="color-options">
+                        <label class="color-option">
+                            <input type="radio" name="cardColor" value="pink" checked> 🌸 Розовый
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="cardColor" value="purple"> 💜 Сиреневый
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="cardColor" value="peach"> 🍑 Персиковый
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Кнопка для создания открытки -->
+                <button type="button" class="create-btn" onclick="createCard()">💌 Создать открытку</button>
+            </form>
+            
+            <!-- Здесь будет появляться готовая открытка -->
+            <div id="resultCard" class="result-card hidden">
+                <div class="result-card-inner">
+                    <div class="result-header">
+                        <span class="result-emoji">💝</span>
+                        <h3>Твоя открытка</h3>
+                        <span class="result-emoji">💝</span>
+                    </div>
+                    <div id="cardContent" class="card-content">
+                        <!-- Сюда подставится текст из формы -->
+                    </div>
+                    <button class="reset-btn" onclick="resetForm()">✨ Создать ещё</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Подсказки для вдохновения -->
+        <div class="inspiration-box">
+            <h3>🌸 Идеи для поздравления:</h3>
+            <div class="inspiration-text">
+                "Ты самое дорогое, что есть в моей жизни..."<br>
+                "Спасибо, что ты есть. Ты делаешь этот мир лучше..."<br>
+                "С 8 Марта, моя радость! Пусть каждый день будет сказкой..."<br>
+                "Твоя улыбка согревает лучше солнца..."
+            </div>
+        </div>
+        
+        <script>
+            function createCard() {
+                // Получаем значения из формы
+                const recipient = document.getElementById('recipientName').value;
+                const message = document.getElementById('greetingText').value;
+                const color = document.querySelector('input[name="cardColor"]:checked').value;
+                
+                // Проверяем, заполнены ли поля
+                if (!recipient || !message) {
+                    alert('Пожалуйста, заполни все поля! 💕');
+                    return;
+                }
+                
+                // Создаем содержимое открытки
+                let cardHTML = `
+                    <div class="card-recipient">💗 ${recipient} 💗</div>
+                    <div class="card-message">${message.replace(/\n/g, '<br>')}</div>
+                    <div class="card-footer">
+                        <span>🌸 С 8 Марта! 🌸</span>
+                        <span>❤️ ${new Date().getFullYear()} ❤️</span>
+                    </div>
+                `;
+                
+                // Вставляем в открытку
+                document.getElementById('cardContent').innerHTML = cardHTML;
+                
+                // Показываем открытку
+                const resultCard = document.getElementById('resultCard');
+                resultCard.classList.remove('hidden');
+                
+                // Устанавливаем цвет открытки
+                const cardInner = document.querySelector('.result-card-inner');
+                cardInner.className = 'result-card-inner'; // Сбрасываем классы
+                cardInner.classList.add(`color-${color}`);
+                
+                // Прокручиваем к открытке
+                resultCard.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            function resetForm() {
+                // Очищаем форму
+                document.getElementById('recipientName').value = '';
+                document.getElementById('greetingText').value = '';
+                document.querySelector('input[name="cardColor"][value="pink"]').checked = true;
+                
+                // Прячем открытку
+                document.getElementById('resultCard').classList.add('hidden');
+            }
+        </script>
+    </body>
+</html>
